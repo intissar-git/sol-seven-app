@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOL SEVEN — Think. Decide. Survive.</title>
+  <meta name="description" content="An educational Mars outpost simulation for children aged 7-12, powered by real NASA open data. NASA Space Apps Challenge 2026 student project.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/vendor/chart.umd.min.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body class="mode-junior">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="stars" aria-hidden="true"></div>
+
+  <main id="main">
+    <section id="loading-screen" class="screen active" aria-label="Loading SOL SEVEN">
+      <div class="loader">
+        <div class="loader-orbit">
+          <div class="loader-planet"></div>
+          <div class="loader-moon"></div>
+        </div>
+        <p class="loader-text">Preparing launch…</p>
+        <div class="loader-bar"><div id="loader-fill"></div></div>
+      </div>
+    </section>
+
+    <!-- ================= LANDING ================= -->
+    <section id="screen-landing" class="screen" aria-labelledby="landing-title">
+      <div class="landing-wrap">
+        <div class="landing-text">
+          <p class="eyebrow">NASA Space Apps Challenge 2026 · Junior Astronaut Mission Trainer</p>
+          <h1 id="landing-title" class="logo">SOL<span>SEVEN</span></h1>
+          <p class="tagline">Think. Decide. Survive.</p>
+          <p class="lead">Become the commander of a <strong>simulated</strong> first human base on Mars.
+            Keep your crew safe for seven Martian sols, explore with your rover and learn real space science
+            from NASA open data.</p>
+          <div class="btn-row">
+            <button class="btn btn-primary btn-xl" data-action="go-age">🚀 Start a new mission</button>
+            <button class="btn btn-ghost btn-xl hidden" id="btn-resume" data-action="resume">▶ Resume my mission</button>
+          </div>
+          <div class="btn-row small">
+            <button class="btn btn-link" data-action="open-photos">📷 See real Mars photos</button>
+            <button class="btn btn-link" data-action="open-academy">🎓 Astronaut Academy</button>
+          </div>
+          <p class="disclaimer">This is an educational game made by students. It is not an official NASA product,
+            and no human base exists on Mars yet. Gameplay effects are simulated; NASA photos and data
+            are real and always labelled with where they come from.</p>
+        </div>
+        <div class="landing-art" aria-hidden="true" id="landing-art"></div>
+      </div>
+    </section>
+
+    <!-- ================= AGE SELECT ================= -->
+    <section id="screen-age" class="screen" aria-labelledby="age-title">
+      <div class="panel center-panel">
+        <h2 id="age-title">Choose your astronaut level</h2>
+        <p class="muted">Pick the level that feels right. You can change it next mission. We never ask for your name.</p>
+        <div class="age-grid">
+          <button class="age-card" data-mode="explorer">
+            <span class="age-emoji">🧑‍🚀</span>
+            <span class="age-name">Explorer</span><span class="age-range">Ages 7–9</span>
+            <span class="age-desc">Big buttons, simple words and 2 choices each sol. A friendly guide helps you.</span>
+          </button>
+          <button class="age-card" data-mode="junior">
+            <span class="age-emoji">🛠️</span>
+            <span class="age-name">Junior Engineer</span><span class="age-range">Ages 10–11</span>
+            <span class="age-desc">3 choices, resource numbers and simple charts. Learn how systems connect.</span>
+          </button>
+          <button class="age-card" data-mode="commander">
+            <span class="age-emoji">🎖️</span>
+            <span class="age-name">Mission Commander</span><span class="age-range">Age 12</span>
+            <span class="age-desc">Full dashboard, daily forecasts, harder balance and real NASA data to interpret.</span>
+          </button>
+        </div>
+        <button class="btn btn-link" data-action="go-landing">← Back</button>
+      </div>
+    </section>
+
+    <!-- ================= TUTORIAL ================= -->
+    <section id="screen-tutorial" class="screen" aria-labelledby="tut-title">
+      <div class="panel center-panel tutorial">
+        <div class="guide" aria-hidden="true">👩‍🚀</div>
+        <h2 id="tut-title">Mission briefing</h2>
+        <div id="tutorial-step" aria-live="polite"></div>
+        <div class="tut-dots" id="tut-dots"></div>
+        <div class="btn-row">
+          <button class="btn btn-ghost" data-action="tut-prev">← Back</button>
+          <button class="btn btn-primary" data-action="tut-next" id="tut-next">Next →</button>
+        </div>
+        <button class="btn btn-link" data-action="tut-skip">Skip briefing</button>
+      </div>
+    </section>
+
+    <!-- ================= COMMAND CENTER ================= -->
+    <section id="screen-command" class="screen" aria-labelledby="cc-title">
+      <header class="topbar">
+        <h2 id="cc-title" class="logo small">SOL <span>SEVEN</span></h2>
+        <div class="sol-badge" id="sol-badge">Sol 1 / 7</div>
+        <div class="mode-badge" id="mode-badge"></div>
+        <button class="btn btn-ghost btn-sm" data-action="go-landing" aria-label="Pause and go to home screen">⏸ Home</button>
+      </header>
+      <div class="cc-grid">
+        <aside class="panel res-panel" aria-label="Base resources">
+          <h3>Base resources</h3>
+          <div id="resources"></div>
+          <div id="projection" class="projection commander-only"></div>
+        </aside>
+
+        <div class="cc-center">
+          <div class="scene" id="scene" aria-hidden="true"></div>
+          <div class="panel event-panel" id="event-panel" aria-live="polite"></div>
+        </div>
+
+        <aside class="panel goals-panel" aria-label="Mission goals and alerts">
+          <h3>Mission goals</h3>
+          <ul id="objectives" class="objectives"></ul>
+          <h3>Progress</h3>
+          <div class="sol-track" id="sol-track"></div>
+          <h3>Alerts</h3>
+          <ul id="alerts" class="alerts" aria-live="assertive"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= ROVER ================= -->
+    <section id="screen-rover" class="screen" aria-labelledby="rover-title">
+      <header class="topbar">
+        <h2 id="rover-title">🚙 Explore Mars</h2>
+        <div class="sol-badge" id="rover-energy">Energy</div>
+        <button class="btn btn-ghost btn-sm" data-action="go-command">← Command Center</button>
+      </header>
+      <p class="label-note">🗺️ This 3D world and its places are <strong>game locations</strong>, each inspired by a real place on Mars.
+        Facts marked <span class="tag tag-real">Real science</span> and photos marked <span class="tag tag-nasa">NASA photo</span> are real.</p>
+      <div class="rover-grid">
+        <div class="panel map-panel">
+          <div id="rover-map" class="rover-map"></div>
+          <p class="map-help" id="map-help">🖱️ Drag to look around · scroll or pinch to zoom · tap a glowing beacon to pick a place</p>
+        </div>
+        <div class="panel" id="rover-info" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ================= MARS PHOTOS ================= -->
+    <section id="screen-photos" class="screen" aria-labelledby="photos-title">
+      <header class="topbar">
+        <h2 id="photos-title">📷 Mars Photos</h2>
+        <button class="btn btn-ghost btn-sm" data-action="back">← Back</button>
+      </header>
+      <p class="label-note">These are <strong>real photos from NASA</strong>, taken by rovers, orbiters and scientists.
+        Pick a topic or type a word to find more!</p>
+      <div id="photos-content" aria-live="polite"></div>
+    </section>
+
+    <!-- ================= ACADEMY ================= -->
+    <section id="screen-academy" class="screen" aria-labelledby="ac-title">
+      <header class="topbar">
+        <h2 id="ac-title">🎓 Astronaut Academy</h2>
+        <button class="btn btn-ghost btn-sm" data-action="back">← Back</button>
+      </header>
+      <div id="academy-content"></div>
+    </section>
+
+    <!-- ================= EARTH CONNECTION ================= -->
+    <section id="screen-earth" class="screen" aria-labelledby="earth-title">
+      <header class="topbar">
+        <h2 id="earth-title">📡 Earth Connection</h2>
+        <button class="btn btn-ghost btn-sm" data-action="go-command">← Command Center</button>
+      </header>
+      <div class="earth-grid">
+        <div class="panel" id="earth-explain"></div>
+        <div class="panel">
+          <h3>Message center</h3>
+          <form id="msg-form" class="msg-form" autocomplete="off">
+            <label for="msg-text">Message to Mission Control (no personal information please!)</label>
+            <div class="msg-row">
+              <input id="msg-text" maxlength="280" placeholder="e.g. How can we save energy?" required>
+              <button class="btn btn-primary" type="submit">Send ➤</button>
+            </div>
+            <div class="quick-msgs" id="quick-msgs"></div>
+          </form>
+          <ul id="messages" class="messages" aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MISSION TWIN ================= -->
+    <section id="screen-twin" class="screen" aria-labelledby="twin-title">
+      <header class="topbar">
+        <h2 id="twin-title">👯 Mission Twin</h2>
+        <button class="btn btn-ghost btn-sm" data-action="back">← Back</button>
+      </header>
+      <div id="twin-content"></div>
+    </section>
+
+    <!-- ================= REPORT ================= -->
+    <section id="screen-report" class="screen" aria-labelledby="rep-title">
+      <header class="topbar">
+        <h2 id="rep-title">📋 Mission Report</h2>
+        <button class="btn btn-ghost btn-sm" data-action="go-landing">🏠 Home</button>
+      </header>
+      <div id="report-content"></div>
+    </section>
+  </main>
+
+  <!-- ================= BOTTOM NAV ================= -->
+  <nav class="bottom-nav hidden" id="bottom-nav" aria-label="Main navigation">
+    <button data-nav="academy"><span>🎓</span>Academy</button>
+    <button data-nav="twin"><span>👯</span>Mission Twin</button>
+    <button data-nav="command" class="nav-home"><span>🏠</span>Base</button>
+    <button data-nav="photos"><span>📷</span>Mars Photos</button>
+    <button data-nav="earth"><span>📡</span>Earth</button>
+    <button data-nav="rover"><span>🚙</span>Explore</button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box panel"><div id="modal-body"></div></div>
+  </div>
+</body>
+</html>

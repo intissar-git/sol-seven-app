@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: sol-seven
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 2 backend.app:create_app()
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.0
+      - key: FLASK_DEBUG
+        value: "0"
+      - key: DATABASE_NAME
+        value: sol_seven
+      - key: MONGO_URI
+        sync: false
