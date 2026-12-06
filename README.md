@@ -101,8 +101,20 @@ sol-seven/
 
 ### Prerequisites
 - **Python 3.10+**: <https://www.python.org/downloads/>. Tick "Add Python to PATH" during installation.
-- **MongoDB Community Server**: <https://www.mongodb.com/try/download/community>. Install it "as a Service" so it starts automatically. MongoDB Compass is optional.
+- **MongoDB Community Server** (optional): <https://www.mongodb.com/try/download/community>. Install it "as a Service" if you want local saves to persist. MongoDB Compass is optional.
 - **VS Code** with the **Python** extension.
+
+### Quick start with the script
+From the project folder, open PowerShell and run:
+```powershell
+.\run.ps1
+```
+The script creates `.venv` if needed, installs the dependencies from `backend\requirements.txt`, and starts the game at **<http://localhost:5000>**. Keep the terminal open while playing; press **Ctrl+C** to stop the server. MongoDB is optional; without a reachable MongoDB server, the game uses its in-memory fallback and saves are lost when it restarts.
+
+If PowerShell blocks the script, allow locally created scripts for your Windows account, then run it again:
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
 
 ### Steps (VS Code → Terminal → New Terminal, PowerShell)
 ```powershell
