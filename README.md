@@ -148,18 +148,18 @@ macOS/Linux: `python3 -m venv .venv && source .venv/bin/activate`, then the same
 
 ---
 
-## 5. Deployment on Render
+## 5. Deployment on Railway
 
-The repository includes [`render.yaml`](render.yaml), so the app can be deployed as a single Python web service.
+The root [`Dockerfile`](Dockerfile) builds the Flask app, installs `backend/requirements.txt`, and starts it with Gunicorn. Railway detects the Dockerfile and uses `/api/health` as the deployment health check.
 
 1. Push the project to GitHub.
-2. In Render, choose **New > Blueprint** and select the repository.
-3. Render installs `backend/requirements.txt` and starts the app with Gunicorn.
-4. In the Render dashboard, set `MONGO_URI` to a MongoDB Atlas connection string. Add `0.0.0.0/0` to the Atlas Network Access allowlist or otherwise allow Render to connect.
+2. In Railway, create a project and choose **Deploy from GitHub repo**, then select this repository.
+3. Railway builds and starts the service from the root `Dockerfile`. It supplies the `PORT` environment variable automatically.
+4. To keep saves and NASA cache across restarts, add a MongoDB service or use MongoDB Atlas, then set `MONGO_URI` to its connection string and `DATABASE_NAME` to `sol_seven`. For Atlas, allow connections from Railway in the Atlas Network Access settings.
 5. Optionally set `NASA_API_KEY`; it is not required by the current NASA integrations.
-6. Open the generated `*.onrender.com` URL. Check `<your-url>/api/health`.
+6. Open the public domain generated in Railway and check `<your-url>/api/health`.
 
-Without `MONGO_URI` or with MongoDB unavailable, the app automatically uses the in-memory fallback. Saves and NASA cache are lost when the Render service restarts or scales, so use MongoDB Atlas for persistence.
+Without a reachable MongoDB, the app uses its in-memory fallback. Saves and NASA cache are lost when the Railway service restarts or scales, so configure MongoDB for persistence.
 
 ---
 
