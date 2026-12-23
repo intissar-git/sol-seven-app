@@ -16,14 +16,14 @@
   <div class="stars" aria-hidden="true"></div>
 
   <main id="main">
-    <section id="loading-screen" class="screen active" aria-label="Loading SOL SEVEN">
+    <section id="loading-screen" class="screen active" aria-label="Loading SOL SEVEN" role="status" aria-live="polite">
       <div class="loader">
-        <div class="loader-orbit">
+        <div class="loader-orbit" aria-hidden="true">
           <div class="loader-planet"></div>
           <div class="loader-moon"></div>
         </div>
         <p class="loader-text">Preparing launch…</p>
-        <div class="loader-bar"><div id="loader-fill"></div></div>
+        <div class="loader-bar" aria-hidden="true"><div id="loader-fill"></div></div>
       </div>
     </section>
 
@@ -37,15 +37,13 @@
           <p class="lead">Become the commander of a <strong>simulated</strong> first human base on Mars.
             Keep your crew safe for seven Martian sols, explore with your rover and learn real space science
             from NASA open data.</p>
-          <div class="btn-row">
-            <button class="btn btn-primary btn-xl" data-action="go-age">🚀 Start a new mission</button>
-            <button class="btn btn-ghost btn-xl hidden" id="btn-resume" data-action="resume">▶ Resume my mission</button>
+          <div class="landing-actions">
+            <button class="btn btn-primary btn-xl landing-action" data-action="go-age">🚀 Start a new mission</button>
+            <button class="btn btn-link landing-photos-link" data-action="open-photos"><span class="link-icon" aria-hidden="true">📷</span><span>See real Mars photos</span></button>
+            <button class="btn btn-ghost btn-xl landing-resume hidden" id="btn-resume" data-action="resume">▶ Resume my mission</button>
+            <button class="btn btn-link landing-academy-link" data-action="open-academy"><span class="link-icon" aria-hidden="true">🎓</span><span>Astronaut Academy</span></button>
           </div>
-          <div class="btn-row small">
-            <button class="btn btn-link" data-action="open-photos">📷 See real Mars photos</button>
-            <button class="btn btn-link" data-action="open-academy">🎓 Astronaut Academy</button>
-          </div>
-          <p class="disclaimer">This is an educational game made by students. It is not an official NASA product,
+          <p class="disclaimer landing-disclaimer">This is an educational game made by students. It is not an official NASA product,
             and no human base exists on Mars yet. Gameplay effects are simulated; NASA photos and data
             are real and always labelled with where they come from.</p>
         </div>
@@ -75,7 +73,7 @@
             <span class="age-desc">Full dashboard, daily forecasts, harder balance and real NASA data to interpret.</span>
           </button>
         </div>
-        <button class="btn btn-link" data-action="go-landing">← Back</button>
+        <button class="btn age-back" data-action="go-landing">← Back</button>
       </div>
     </section>
 
@@ -90,7 +88,7 @@
           <button class="btn btn-ghost" data-action="tut-prev">← Back</button>
           <button class="btn btn-primary" data-action="tut-next" id="tut-next">Next →</button>
         </div>
-        <button class="btn btn-link" data-action="tut-skip">Skip briefing</button>
+        <button class="btn btn-link" data-action="tut-skip"><span>Skip briefing</span></button>
       </div>
     </section>
 
@@ -170,8 +168,8 @@
         <button class="btn btn-ghost btn-sm" data-action="go-command">← Command Center</button>
       </header>
       <div class="earth-grid">
-        <div class="panel" id="earth-explain"></div>
-        <div class="panel">
+        <div class="panel earth-card" id="earth-explain"></div>
+        <div class="panel earth-card">
           <h3>Message center</h3>
           <form id="msg-form" class="msg-form" autocomplete="off">
             <label for="msg-text">Message to Mission Control (no personal information please!)</label>

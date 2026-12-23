@@ -32,6 +32,8 @@ const TUTORIAL = {
   ],
 };
 let tutStep = 0;
+const loadingStartedAt = performance.now();
+const minimumLoadingDuration = 1600;
 
 function renderTutorial() {
   const steps = TUTORIAL[G.view.state.mode];
@@ -113,11 +115,15 @@ async function init() {
   $("#landing-art").innerHTML = landingArt();
   refreshResume();
   initEarth();
-  setTimeout(() => showScreen("landing", { push: false }), 1600);
   try {
     G.meta = await api.meta();
   } catch (e) {
     toast("⚠️ " + e.message, 8000);
   }
+  const remainingLoadingTime = minimumLoadingDuration - (performance.now() - loadingStartedAt);
+  if (remainingLoadingTime > 0) {
+    await new Promise((resolve) => setTimeout(resolve, remainingLoadingTime));
+  }
+  showScreen("landing", { push: false });
 }
 init();

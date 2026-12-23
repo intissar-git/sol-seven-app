@@ -59,4 +59,4 @@ def create_app(force_memory_db=False):
 
 
 if __name__ == "__main__":
-    create_app().run(host="0.0.0.0", port=Config.PORT, debug=Config.DEBUG)
+    create_app().run(host="127.0.0.1", port=Config.PORT, debug=Config.DEBUG)

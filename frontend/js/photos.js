@@ -25,13 +25,48 @@ const FRESHNESS = {
 
 let query = TOPICS[0].q;
 let items = [];
+let casablancaClockTimer = null;
+
+const DISPLAY_TIME_ZONE = "Africa/Casablanca";
+
+function formatCasablancaTime(date = new Date()) {
+  const parts = new Intl.DateTimeFormat("fr-FR", {
+    timeZone: DISPLAY_TIME_ZONE,
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(date);
+  const valueFor = (type) => parts.find((part) => part.type === type).value;
+  return `${valueFor("day")}/${valueFor("month")}/${valueFor("year")} ${valueFor("hour")}:${valueFor("minute")}:${valueFor("second")}`;
+}
+
+function startCasablancaClock() {
+  if (casablancaClockTimer) clearInterval(casablancaClockTimer);
+  const updateClock = () => {
+    const clock = $("#casablanca-clock");
+    if (clock) clock.textContent = formatCasablancaTime();
+  };
+  updateClock();
+  casablancaClockTimer = setInterval(() => {
+    if (!$("#screen-photos").classList.contains("active")) {
+      clearInterval(casablancaClockTimer);
+      casablancaClockTimer = null;
+      return;
+    }
+    updateClock();
+  }, 60_000);
+}
 
 function sourceBox(env) {
   const f = FRESHNESS[env.status] || FRESHNESS.error;
   return `<div class="meta-bar simple-meta">
     <span class="fresh">${f.icon} <strong>${esc(f.text)}</strong></span>
     <span>📚 From: <strong>NASA Image and Video Library</strong></span>
-    ${env.retrieved_at ? `<span>🕒 We got them: ${esc(new Date(env.retrieved_at).toLocaleString())}</span>` : ""}
+    <span>🕒  <time id="casablanca-clock">${esc(formatCasablancaTime())}</time></span>
     <a href="${safeUrl(env.source_url)}" target="_blank" rel="noopener">See where it came from ↗</a>
   </div>`;
 }
@@ -71,6 +106,7 @@ export async function renderPhotos() {
     res.innerHTML = sourceBox(env) + `<div class="error-box">😕 No photos right now. Check the internet connection and try again.
       <br><small>We never show made-up pictures instead of real NASA ones.</small><br>
       <button class="btn btn-sm btn-ghost" id="photo-retry" style="margin-top:.6rem">🔄 Try again</button></div>`;
+    startCasablancaClock();
     $("#photo-retry").onclick = renderPhotos;
     return;
   }
@@ -83,6 +119,7 @@ export async function renderPhotos() {
         <p>${esc(shortText(p.description, 120))}</p>
       </div></article>`).join("")}</div>`
     : `<div class="empty">🔭 No photos found for “${esc(query)}”. Try another word!</div>`);
+  startCasablancaClock();
   $$("img[data-fallback]", res).forEach((img) => (img.onerror = () => {
     img.replaceWith(Object.assign(document.createElement("div"), { className: "empty", textContent: "📷 This photo didn't load" }));
   }));
@@ -94,6 +131,6 @@ function openPhoto(p) {
     <img class="nasa-img big" src="${safeUrl(p.image)}" alt="${esc(p.title)}">
     <p><span class="tag tag-nasa">Real NASA photo</span> 📅 ${esc((p.date || "").slice(0, 10))} ${p.center ? "· 🏢 " + esc(p.center) : ""}</p>
     <p>${esc(shortText(p.description, 400))}</p>
-    <p class="small muted">Photo number at NASA: ${esc(p.nasa_id)} · <a href="${safeUrl(p.page)}" target="_blank" rel="noopener">See it on NASA's website ↗</a></p>
+    <p class="small muted">Photo number at NASA: ${esc(p.nasa_id)} · <a class="nasa-link" href="${safeUrl(p.page)}" target="_blank" rel="noopener">See it on NASA's website ↗</a></p>
     <button class="btn btn-primary" data-action="close-modal">Close</button>`);
 }

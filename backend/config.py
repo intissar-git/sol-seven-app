@@ -45,4 +45,4 @@ class Config:
     # --- Flask ----------------------------------------------------------
     FRONTEND_DIR = PROJECT_ROOT / "frontend"
     PORT = int(os.getenv("PORT", "5000"))
-    DEBUG = os.getenv("FLASK_DEBUG", "0") == "1"
+    DEBUG = os.getenv("FLASK_DEBUG", "1") == "1"

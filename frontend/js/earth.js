@@ -43,8 +43,14 @@ function signalSvg() {
 
 function drawMessages() {
   const list = G.view.messages || [];
-  if (!list.length) { $("#messages").innerHTML = `<li class="empty">No messages yet. Say hello to Mission Control!</li>`; return; }
-  $("#messages").innerHTML = list.slice().reverse().map((m) => {
+  const messages = $("#messages");
+  if (!list.length) {
+    messages.classList.add("empty-state");
+    messages.innerHTML = `<li class="empty">No messages yet. Say hello to Mission Control!</li>`;
+    return;
+  }
+  messages.classList.remove("empty-state");
+  messages.innerHTML = list.map((m) => {
     const left = secondsLeft(m);
     let reply = "";
     if (m.status === "queued") reply = `<li class="msg pending">📦 Waiting: the link to Earth is down. It will be sent when the link returns.</li>`;
@@ -52,7 +58,7 @@ function drawMessages() {
       const half = m.reply_after_seconds / 2;
       reply = `<li class="msg pending">${left > half ? `📡 Travelling to Earth… arrives in ${left - half} s` : `🌍 Earth is replying… answer arrives in ${left} s`}</li>`;
     } else reply = `<li class="msg in">${esc(m.reply)}<small>Simulated Mission Control reply · after ${m.one_way_minutes * 2} simulated minutes</small></li>`;
-    return `${reply}<li class="msg out">${esc(m.text)}<small>You · Sol ${m.sol}</small></li>`;
+    return `<li class="msg out">${esc(m.text)}<small>You · Sol ${m.sol}</small></li>${reply}`;
   }).join("");
 }
 

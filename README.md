@@ -101,20 +101,8 @@ sol-seven/
 
 ### Prerequisites
 - **Python 3.10+**: <https://www.python.org/downloads/>. Tick "Add Python to PATH" during installation.
-- **MongoDB Community Server** (optional): <https://www.mongodb.com/try/download/community>. Install it "as a Service" if you want local saves to persist. MongoDB Compass is optional.
+- **MongoDB Community Server**: <https://www.mongodb.com/try/download/community>. Install it "as a Service" so it starts automatically. MongoDB Compass is optional.
 - **VS Code** with the **Python** extension.
-
-### Quick start with the script
-From the project folder, open PowerShell and run:
-```powershell
-.\run.ps1
-```
-The script creates `.venv` if needed, installs the dependencies from `backend\requirements.txt`, and starts the game at **<http://localhost:5000>**. Keep the terminal open while playing; press **Ctrl+C** to stop the server. MongoDB is optional; without a reachable MongoDB server, the game uses its in-memory fallback and saves are lost when it restarts.
-
-If PowerShell blocks the script, allow locally created scripts for your Windows account, then run it again:
-```powershell
-Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
-```
 
 ### Steps (VS Code → Terminal → New Terminal, PowerShell)
 ```powershell
@@ -148,22 +136,7 @@ macOS/Linux: `python3 -m venv .venv && source .venv/bin/activate`, then the same
 
 ---
 
-## 5. Deployment on Railway
-
-The root [`Dockerfile`](Dockerfile) builds the Flask app, installs `backend/requirements.txt`, and starts it with Gunicorn. Railway detects the Dockerfile and uses `/api/health` as the deployment health check.
-
-1. Push the project to GitHub.
-2. In Railway, create a project and choose **Deploy from GitHub repo**, then select this repository.
-3. Railway builds and starts the service from the root `Dockerfile`. It supplies the `PORT` environment variable automatically.
-4. To keep saves and NASA cache across restarts, add a MongoDB service or use MongoDB Atlas, then set `MONGO_URI` to its connection string and `DATABASE_NAME` to `sol_seven`. For Atlas, allow connections from Railway in the Atlas Network Access settings.
-5. Optionally set `NASA_API_KEY`; it is not required by the current NASA integrations.
-6. Open the public domain generated in Railway and check `<your-url>/api/health`.
-
-Without a reachable MongoDB, the app uses its in-memory fallback. Saves and NASA cache are lost when the Railway service restarts or scales, so configure MongoDB for persistence.
-
----
-
-## 6. Testing
+## 5. Testing
 
 ```powershell
 # All offline tests (engine, routes, NASA parsing & error handling, MongoDB fallback, frontend wiring)
@@ -196,14 +169,14 @@ Add `&refresh=1` to bypass the cache. Each JSON answer includes `status`, `sourc
 
 ---
 
-## 7. Known limitations
+## 6. Known limitations
 - **Simulation values are educational simplifications.** They are not engineering data, and the Mission Twin strategies are teaching policies, not NASA plans.
 - **Light-time delay:** a fixed value per mission inside the real 3–22 minute range. It is not today's actual Earth–Mars distance.
 - **Libraries are bundled:** Three.js and Chart.js ship inside `frontend/js/vendor/`, so the 3D world and charts also work offline. Only Google Fonts load from the internet; offline, system fonts are used.
 - **3D world:** the terrain and landmarks are simplified, stylised shapes made with math, not real elevation data. On very old devices without WebGL the game falls back to the 2D map.
 - **No accounts:** saves are tied to the browser via `localStorage`.
 
-## 8. Scientific accuracy & child safety
+## 7. Scientific accuracy & child safety
 - No personal data is collected. Children are never asked for their name, age or email; they only choose an age *mode*.
 - Real NASA facts and photos are labelled **Real science** or **Real NASA photo**. Game places are labelled **Game location, inspired by …**. Consequences are labelled **simulated**.
 - Text from NASA is escaped before display, and only `http(s)` links are rendered.

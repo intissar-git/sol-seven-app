@@ -125,7 +125,7 @@ async function loadImage(d) {
     }
     box.innerHTML = `<img class="nasa-img" src="${safeUrl(img.image)}" alt="${esc(img.title)}" loading="lazy">
       <div class="img-credit"><span class="tag tag-nasa">Real NASA photo</span> ${esc(img.title)} ${img.date ? "· " + esc(img.date.slice(0, 4)) : ""}<br>
-      <a href="${safeUrl(img.page)}" target="_blank" rel="noopener">See it on NASA's website ↗</a></div>`;
+      <a class="nasa-link" href="${safeUrl(img.page)}" target="_blank" rel="noopener">See it on NASA's website ↗</a></div>`;
     const el = box.querySelector("img");
     el.onerror = () => { el.replaceWith(Object.assign(document.createElement("div"), { className: "empty", textContent: "📷 This photo didn't load." })); };
   } catch (e) {
